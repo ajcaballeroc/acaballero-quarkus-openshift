@@ -7,7 +7,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080",
+      "value": "https://acaballero-quarkus-openshift-acaballero-quarkus-openshift.apps-crc.testing",
       "type": "string"
     }
   ],
