@@ -73,7 +73,7 @@ public class ProductResource {
 
         int orderCount = product.getOrders().size();
         if (orderCount > 0) {
-            return Response.status(Status.CONFLICT).entity("Prodcut has existing orders and cannot be deleted").build();
+            return Response.status(Status.CONFLICT).entity("Product has existing orders and cannot be deleted").build();
         }
 
         productRepository.deleteById(id);

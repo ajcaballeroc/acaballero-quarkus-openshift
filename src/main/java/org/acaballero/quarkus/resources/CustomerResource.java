@@ -96,7 +96,7 @@ public class CustomerResource {
 
         Map<String, Object> customerWithProducts = Map.of(
                 "customer", customer,
-                "procuts", products);
+                "products", products);
         return Response.ok(customerWithProducts).build();
     }
 
