@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "acaballero-quarkus-openshift",
+    "description": "Colección para probar los endpoints REST y health checks del proyecto Quarkus (customers, products, orders).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health - overall",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/q/health", "host": ["{{baseUrl}}"], "path": ["q", "health"] }
+          }
+        },
+        {
+          "name": "Health - liveness",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/q/health/live", "host": ["{{baseUrl}}"], "path": ["q", "health", "live"] }
+          }
+        },
+        {
+          "name": "Health - readiness",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/q/health/ready", "host": ["{{baseUrl}}"], "path": ["q", "health", "ready"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hello",
+      "item": [
+        {
+          "name": "Hello from Quarkus",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/hello", "host": ["{{baseUrl}}"], "path": ["hello"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "List customers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/customer", "host": ["{{baseUrl}}"], "path": ["customer"] }
+          }
+        },
+        {
+          "name": "Get customer by id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/customer/1", "host": ["{{baseUrl}}"], "path": ["customer", "1"] }
+          }
+        },
+        {
+          "name": "Get customer with orders",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/customer/1/orders", "host": ["{{baseUrl}}"], "path": ["customer", "1", "orders"] }
+          }
+        },
+        {
+          "name": "Get customer with products",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/customer/1/products", "host": ["{{baseUrl}}"], "path": ["customer", "1", "products"] }
+          }
+        },
+        {
+          "name": "Create customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria\",\n  \"lastName\": \"Lopez\",\n  \"accountNumber\": \"005\",\n  \"phone\": \"595123456\",\n  \"address\": \"CDE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/customer", "host": ["{{baseUrl}}"], "path": ["customer"] }
+          }
+        },
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maria\",\n  \"lastName\": \"Lopez Gonzalez\",\n  \"accountNumber\": \"005\",\n  \"phone\": \"595999999\",\n  \"address\": \"ASU\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/customer/1", "host": ["{{baseUrl}}"], "path": ["customer", "1"] }
+          }
+        },
+        {
+          "name": "Delete customer",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/customer/1", "host": ["{{baseUrl}}"], "path": ["customer", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List products",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/product", "host": ["{{baseUrl}}"], "path": ["product"] }
+          }
+        },
+        {
+          "name": "Get product by id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/product/1", "host": ["{{baseUrl}}"], "path": ["product", "1"] }
+          }
+        },
+        {
+          "name": "Create product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Webcam\",\n  \"description\": \"1080p USB webcam\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/product", "host": ["{{baseUrl}}"], "path": ["product"] }
+          }
+        },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop Pro\",\n  \"description\": \"15-inch laptop with 32GB RAM\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/product/1", "host": ["{{baseUrl}}"], "path": ["product", "1"] }
+          }
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/product/1", "host": ["{{baseUrl}}"], "path": ["product", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "List orders",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/order", "host": ["{{baseUrl}}"], "path": ["order"] }
+          }
+        },
+        {
+          "name": "Get order by id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/order/1", "host": ["{{baseUrl}}"], "path": ["order", "1"] }
+          }
+        },
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": { \"id\": 1 },\n  \"product\": { \"id\": 2 }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/order", "host": ["{{baseUrl}}"], "path": ["order"] }
+          }
+        },
+        {
+          "name": "Update order",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer\": { \"id\": 2 },\n  \"product\": { \"id\": 3 }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/order/1", "host": ["{{baseUrl}}"], "path": ["order", "1"] }
+          }
+        },
+        {
+          "name": "Delete order",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/order/1", "host": ["{{baseUrl}}"], "path": ["order", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
