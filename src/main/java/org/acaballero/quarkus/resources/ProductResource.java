@@ -2,8 +2,8 @@ package org.acaballero.quarkus.resources;
 
 import java.util.List;
 
-import org.acaballero.quarkus.models.Product;
-import org.acaballero.quarkus.repositories.ProductRepository;
+import org.acaballero.quarkus.models.customers.Product;
+import org.acaballero.quarkus.repositories.customers.ProductRepository;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

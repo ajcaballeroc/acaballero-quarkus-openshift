@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import org.acaballero.quarkus.models.Customer;
-import org.acaballero.quarkus.models.Order;
-import org.acaballero.quarkus.models.Product;
-import org.acaballero.quarkus.repositories.CustomerRepository;
-import org.acaballero.quarkus.repositories.OrderRepository;
+import org.acaballero.quarkus.models.customers.Customer;
+import org.acaballero.quarkus.models.customers.Order;
+import org.acaballero.quarkus.models.customers.Product;
+import org.acaballero.quarkus.repositories.customers.CustomerRepository;
+import org.acaballero.quarkus.repositories.customers.OrderRepository;
 
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

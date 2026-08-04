@@ -1,4 +1,4 @@
-package org.acaballero.quarkus.models;
+package org.acaballero.quarkus.models.customers;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,218 +1,579 @@
 {
-  "info": {
-    "name": "acaballero-quarkus-openshift",
-    "description": "Colección para probar los endpoints REST y health checks del proyecto Quarkus (customers, products, orders).",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-  },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "https://acaballero-quarkus-openshift-acaballero-quarkus-openshift.apps-crc.testing",
-      "type": "string"
-    }
-  ],
-  "item": [
-    {
-      "name": "Health",
-      "item": [
-        {
-          "name": "Health - overall",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/q/health", "host": ["{{baseUrl}}"], "path": ["q", "health"] }
-          }
-        },
-        {
-          "name": "Health - liveness",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/q/health/live", "host": ["{{baseUrl}}"], "path": ["q", "health", "live"] }
-          }
-        },
-        {
-          "name": "Health - readiness",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/q/health/ready", "host": ["{{baseUrl}}"], "path": ["q", "health", "ready"] }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Hello",
-      "item": [
-        {
-          "name": "Hello from Quarkus",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/hello", "host": ["{{baseUrl}}"], "path": ["hello"] }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Customers",
-      "item": [
-        {
-          "name": "List customers",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/customer", "host": ["{{baseUrl}}"], "path": ["customer"] }
-          }
-        },
-        {
-          "name": "Get customer by id",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/customer/1", "host": ["{{baseUrl}}"], "path": ["customer", "1"] }
-          }
-        },
-        {
-          "name": "Get customer with orders",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/customer/1/orders", "host": ["{{baseUrl}}"], "path": ["customer", "1", "orders"] }
-          }
-        },
-        {
-          "name": "Get customer with products",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/customer/1/products", "host": ["{{baseUrl}}"], "path": ["customer", "1", "products"] }
-          }
-        },
-        {
-          "name": "Create customer",
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Maria\",\n  \"lastName\": \"Lopez\",\n  \"accountNumber\": \"005\",\n  \"phone\": \"595123456\",\n  \"address\": \"CDE\"\n}"
-            },
-            "url": { "raw": "{{baseUrl}}/customer", "host": ["{{baseUrl}}"], "path": ["customer"] }
-          }
-        },
-        {
-          "name": "Update customer",
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Maria\",\n  \"lastName\": \"Lopez Gonzalez\",\n  \"accountNumber\": \"005\",\n  \"phone\": \"595999999\",\n  \"address\": \"ASU\"\n}"
-            },
-            "url": { "raw": "{{baseUrl}}/customer/1", "host": ["{{baseUrl}}"], "path": ["customer", "1"] }
-          }
-        },
-        {
-          "name": "Delete customer",
-          "request": {
-            "method": "DELETE",
-            "url": { "raw": "{{baseUrl}}/customer/1", "host": ["{{baseUrl}}"], "path": ["customer", "1"] }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Products",
-      "item": [
-        {
-          "name": "List products",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/product", "host": ["{{baseUrl}}"], "path": ["product"] }
-          }
-        },
-        {
-          "name": "Get product by id",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/product/1", "host": ["{{baseUrl}}"], "path": ["product", "1"] }
-          }
-        },
-        {
-          "name": "Create product",
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Webcam\",\n  \"description\": \"1080p USB webcam\"\n}"
-            },
-            "url": { "raw": "{{baseUrl}}/product", "host": ["{{baseUrl}}"], "path": ["product"] }
-          }
-        },
-        {
-          "name": "Update product",
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Laptop Pro\",\n  \"description\": \"15-inch laptop with 32GB RAM\"\n}"
-            },
-            "url": { "raw": "{{baseUrl}}/product/1", "host": ["{{baseUrl}}"], "path": ["product", "1"] }
-          }
-        },
-        {
-          "name": "Delete product",
-          "request": {
-            "method": "DELETE",
-            "url": { "raw": "{{baseUrl}}/product/1", "host": ["{{baseUrl}}"], "path": ["product", "1"] }
-          }
-        }
-      ]
-    },
-    {
-      "name": "Orders",
-      "item": [
-        {
-          "name": "List orders",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/order", "host": ["{{baseUrl}}"], "path": ["order"] }
-          }
-        },
-        {
-          "name": "Get order by id",
-          "request": {
-            "method": "GET",
-            "url": { "raw": "{{baseUrl}}/order/1", "host": ["{{baseUrl}}"], "path": ["order", "1"] }
-          }
-        },
-        {
-          "name": "Create order",
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customer\": { \"id\": 1 },\n  \"product\": { \"id\": 2 }\n}"
-            },
-            "url": { "raw": "{{baseUrl}}/order", "host": ["{{baseUrl}}"], "path": ["order"] }
-          }
-        },
-        {
-          "name": "Update order",
-          "request": {
-            "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"customer\": { \"id\": 2 },\n  \"product\": { \"id\": 3 }\n}"
-            },
-            "url": { "raw": "{{baseUrl}}/order/1", "host": ["{{baseUrl}}"], "path": ["order", "1"] }
-          }
-        },
-        {
-          "name": "Delete order",
-          "request": {
-            "method": "DELETE",
-            "url": { "raw": "{{baseUrl}}/order/1", "host": ["{{baseUrl}}"], "path": ["order", "1"] }
-          }
-        }
-      ]
-    }
-  ]
+	"info": {
+		"_postman_id": "8086651a-4f3b-4d23-9dd3-37fe566ba021",
+		"name": "acaballero-quarkus-openshift",
+		"description": "Colección para probar los endpoints REST y health checks del proyecto Quarkus (customers, products, orders).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "55980647",
+		"_collection_link": "https://acaballero-fdbb04af-5739423.postman.co/workspace/64d5a12b-8ff7-4955-857b-4818bd445e59/collection/55980647-8086651a-4f3b-4d23-9dd3-37fe566ba021?action=share&source=collection_link&creator=55980647"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health - overall",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/q/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"q",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Health - liveness",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/q/health/live",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"q",
+								"health",
+								"live"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Health - readiness",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/q/health/ready",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"q",
+								"health",
+								"ready"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Hello",
+			"item": [
+				{
+					"name": "Hello from Quarkus",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/hello",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hello"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Customers",
+			"item": [
+				{
+					"name": "List customers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get customer by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customer/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customer",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get customer with orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customer/1/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customer",
+								"1",
+								"orders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get customer with products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customer/1/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customer",
+								"1",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Maria\",\n  \"lastName\": \"Lopez\",\n  \"accountNumber\": \"005\",\n  \"phone\": \"595123456\",\n  \"address\": \"CDE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update customer",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Maria\",\n  \"lastName\": \"Lopez Gonzalez\",\n  \"accountNumber\": \"005\",\n  \"phone\": \"595999999\",\n  \"address\": \"ASU\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/customer/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customer",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete customer",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/customer/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"customer",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "List products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/product",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get product by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/product/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"product",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Webcam\",\n  \"description\": \"1080p USB webcam\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/product",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Laptop Pro\",\n  \"description\": \"15-inch laptop with 32GB RAM\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/product/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"product",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete product",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/product/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"product",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "List orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/order",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"order"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get order by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/order/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"order",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customer\": { \"id\": 1 },\n  \"product\": { \"id\": 2 }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/order",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"order"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customer\": { \"id\": 2 },\n  \"product\": { \"id\": 3 }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/order/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"order",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete order",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/order/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"order",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Middleware",
+			"item": [
+				{
+					"name": "Sucursales",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-INTERFISA-BE-VERSION",
+								"value": "V1.0"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/common/centros-servicios?nombreODireccion=Microcentro",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"common",
+								"centros-servicios"
+							],
+							"query": [
+								{
+									"key": "nombreODireccion",
+									"value": "Microcentro"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sipap",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIzNDk3ODI0IiwianRpIjoiM1ZBR1hSVkNUVkQzU0I2RUxFUlEiLCJpYXQiOjE3ODU4Njk5NzUsImV4cCI6MTc4NTg3MDg3NSwiam9rbyI6eyJ0eXBlIjoiQUNDRVNTIiwicm9sZXMiOlsiUk9MX0FVVE9SSVoiXSwicHJvZmlsZSI6Ik1PQklMRV9BUFAifSwidXNlcm5hbWUiOiIzNDk3ODI0Iiwic2VzaW9uIjoiMjAyNjA4MDQxNTU5MzIxMTg1NDQwMDAiLCJyb2xlcyI6WyJST0xfQVVUT1JJWiJdLCJub21icmUiOiJST1NBIENBUk9MSU5BIEJBUlVKQSBJTlNGUkFOIiwiZW1haWwiOiJ0b25pcGVjY2lAZ21haWwuY29tIiwiY2VsdWxhciI6IiIsInRpcG9BdXRlbnRpY2FjaW9uIjoyLCJ1bHRpbWFWaXNpdGEiOiIyMDI2LTA4LTA0VDE1OjMxOjUxIiwiZW1wcmVzYSI6eyJydWMiOiI4MDAyNjAyMS0wIiwiZGVub21pbmFjaW9uIjoiVklBR0dJIFMuUi5MLiJ9fQ.3d9fpDn8u6tsZfEfKa0oXPhe2bTjEqp1oWteoAqBmiw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-INTERFISA-BE-VERSION",
+								"value": "V1.0"
+							}
+						],
+						"url": {
+							"raw": "{{qaBaseUrl}}/api/secure/common/parametros?dominio=motivos-sipap",
+							"host": [
+								"{{qaBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"secure",
+								"common",
+								"parametros"
+							],
+							"query": [
+								{
+									"key": "dominio",
+									"value": "motivos-sipap"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "qaBaseUrl",
+			"value": ""
+		}
+	]
 }

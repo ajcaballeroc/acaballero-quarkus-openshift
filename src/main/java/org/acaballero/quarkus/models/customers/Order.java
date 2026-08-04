@@ -1,4 +1,4 @@
-package org.acaballero.quarkus.models;
+package org.acaballero.quarkus.models.customers;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -1,6 +1,6 @@
-package org.acaballero.quarkus.repositories;
+package org.acaballero.quarkus.repositories.customers;
 
-import org.acaballero.quarkus.models.Product;
+import org.acaballero.quarkus.models.customers.Product;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
