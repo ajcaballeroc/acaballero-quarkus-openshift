@@ -26,7 +26,7 @@ public interface MiddlewareClient {
     public LocationResponse getLocations(@QueryParam("nombreODireccion") String nombreODireccion);
     
     @GET
-    @Path("/api/common/sipap/parametros")
+    @Path("/api/secure/common/parametros")
     public List<Sipap> getSipap(@HeaderParam("Authorization") String authorizationHeader, @QueryParam("dominio") String dominio);
     
 
