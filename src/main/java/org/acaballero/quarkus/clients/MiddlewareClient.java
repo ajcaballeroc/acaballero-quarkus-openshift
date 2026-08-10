@@ -21,11 +21,11 @@ public interface MiddlewareClient {
     String getJwtToken();
 
     @GET
-    @Path("/api/commons/centros-servicios?nombreODireccion=Microcentro")
+    @Path("/api/common/centros-servicios?nombreODireccion=Microcentro")
     public LocationResponse getLocations();
     
     @GET
-    @Path("/api/commons/sipap/parametros?dominio=motivos-sipap")
+    @Path("/api/common/sipap/parametros?dominio=motivos-sipap")
     public List<Sipap> getSipap(@HeaderParam("Authorization") String authorizationHeader);
     
 
