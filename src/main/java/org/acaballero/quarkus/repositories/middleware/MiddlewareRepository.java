@@ -24,12 +24,12 @@ public class MiddlewareRepository {
 
     public List<Sipap> getSipap() {
         String authorizationHeader = "Bearer " + jwtToken;
-        List<Sipap> sipapList = middlewareClient.getSipap(authorizationHeader);
+        List<Sipap> sipapList = middlewareClient.getSipap(authorizationHeader, "motivos-sipap");
         return sipapList;
     }
 
     public List<Location> getLocations() {
-        LocationResponse response = middlewareClient.getLocations();
+        LocationResponse response = middlewareClient.getLocations("Microcentro");
         return response.getLocations();
     }
     

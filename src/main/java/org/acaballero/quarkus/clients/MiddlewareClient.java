@@ -11,6 +11,7 @@ import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.QueryParam;
 
 
 @RegisterRestClient(configKey = "middleware-api")
@@ -21,12 +22,12 @@ public interface MiddlewareClient {
     String getJwtToken();
 
     @GET
-    @Path("/api/common/centros-servicios?nombreODireccion=Microcentro")
-    public LocationResponse getLocations();
+    @Path("/api/common/centros-servicios")
+    public LocationResponse getLocations(@QueryParam("nombreODireccion") String nombreODireccion);
     
     @GET
-    @Path("/api/common/sipap/parametros?dominio=motivos-sipap")
-    public List<Sipap> getSipap(@HeaderParam("Authorization") String authorizationHeader);
+    @Path("/api/common/sipap/parametros")
+    public List<Sipap> getSipap(@HeaderParam("Authorization") String authorizationHeader, @QueryParam("dominio") String dominio);
     
 
 }
